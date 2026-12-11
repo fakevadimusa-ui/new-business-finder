@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.csv
+*.csv.done
+*.log
+*.tsv
+call-sheet.html
+downloads/
+SCRAPE_FINISHED
+.DS_Store
