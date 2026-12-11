@@ -109,12 +109,12 @@ async def read_detail(pg, guid):
 
 
 async def main():
+    global BASE, SEARCH
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=f"01/01/{datetime.now().year}")
     ap.add_argument("--out", default="new_businesses.csv")
     ap.add_argument("--base", default=BASE, help="your city's SmartGov address")
     args = ap.parse_args()
-    global BASE, SEARCH
     BASE = args.base.rstrip("/")
     SEARCH = BASE + "/ApplicationPublic/ApplicationSearch"
     since = d(args.since)
