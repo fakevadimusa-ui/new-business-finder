@@ -17,7 +17,7 @@ for r in rows:
     tel = "".join(c for c in ph if c.isdigit())
     trs.append("<tr><td><input type=checkbox></td><td><b>{}</b><br><small>{}</small></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td contenteditable></td></tr>".format(
         html.escape(cell(r, "Business_Name", "Name")), html.escape(cell(r, "License_Category", "Business_Type", "Category")),
-        html.escape(cell(r, "Business_Address", "Address")),
+        html.escape(cell(r, "Business_Address", "Address") + (" — " + r["Owner_Name"] if r.get("Owner_Name") else "") + (" — " + r["Contact_Name"] if r.get("Contact_Name") else "")),
         f'<a href="tel:{tel}">{html.escape(ph)}</a>' if tel else "",
         f'<a href="mailto:{html.escape(em)}">{html.escape(em)}</a>' if em else "",
         html.escape((r.get("Website") or "not checked") + " " + r.get("Notes", ""))))

@@ -42,7 +42,7 @@ for r in rows:
         wave = "3"
     else:
         wave = "2" if BIZWORD.search(name) else "2-person"
-    out.append({"Wave": wave, "Website": "", "Phone": col(r, "phone", "owner_phone", "business_phone"),
+    out.append({"Wave": wave, "Website": "", "Phone": col(r, "phone", "phone_number", "owner_phone", "business_phone"),
                 "Email": col(r, "email"), "Notes": "", **r})
 order = {"1": 0, "2": 1, "3": 2, "2-person": 3, "skip": 4}
 out.sort(key=lambda x: order[x["Wave"]])
